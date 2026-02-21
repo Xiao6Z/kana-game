@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 600px;
+    max-width: 95vw;
+    text-align: center;
+    position: relative;
+}
+
+.screen {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 20px 0 10px;
+    color: #333;
+}
+
+p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 200px;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+    border-color: #4a90d9;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #4a90d9;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: #357abd;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.button-group button {
+    margin: 0;
+}
+
+#next-btn {
+    background-color: #28a745;
+}
+
+#next-btn:hover {
+    background-color: #218838;
+}
+
+.settings-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #888;
+    z-index: 100;
+    margin: 0;
+}
+
+.settings-btn:hover {
+    background-color: #f0f0f0;
+    color: #4a90d9;
+    transform: rotate(45deg);
+}
+
+.settings-btn:active {
+    transform: rotate(90deg) scale(0.95);
+}
+
+.settings-panel {
+    position: absolute;
+    top: 60px;
+    right: 15px;
+    width: 280px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    transition: all 0.25s ease;
+    pointer-events: none;
+}
+
+.settings-panel:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.settings-header h3 {
+    font-size: 16px;
+    color: #333;
+    margin: 0;
+}
+
+.close-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #888;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin: 0;
+}
+
+.close-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.settings-content {
+    padding: 10px 15px 15px;
+}
+
+.settings-content .mode-option {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.settings-content .mode-option:hover {
+    background-color: #f5f5f5;
+}
+
+.settings-content .mode-option input[type="radio"] {
+    margin-top: 3px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.settings-content .mode-option input[type="radio"]:checked + .mode-label strong {
+    color: #4a90d9;
+}
+
+.mode-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mode-label strong {
+    color: #333;
+    font-size: 15px;
+}
+
+.mode-label small {
+    color: #666;
+    font-size: 12px;
+}
+
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 150;
+}
+
+.progress {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.kana-display {
+    margin: 30px 0;
+}
+
+#kana-char {
+    font-size: 80px;
+    color: #333;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#kana-type {
+    font-size: 18px;
+    color: #888;
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    min-height: 60px;
+}
+
+.feedback.correct {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.feedback.wrong {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.stats {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.stats p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.wrong-list {
+    margin-top: 20px;
+    text-align: left;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+tr:hover {
+    background-color: #f0f0f0;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    #kana-char {
+        font-size: 60px;
+    }
+    
+    .settings-btn {
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+    }
+    
+    .settings-panel {
+        width: calc(100% - 20px);
+        right: 10px;
+        left: 10px;
+    }
+    
+    input[type="number"],
+    input[type="text"] {
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .button-group button {
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 6px 4px;
+    }
+}
